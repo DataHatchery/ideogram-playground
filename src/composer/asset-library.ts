@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { object } from "./workflow-schema";
-import { workspaceImageExtension } from "./media-formats";
+import { isWorkspaceImage } from "./media-formats";
 import { readReplaySettings, type ReplaySettings, type RunState } from "./graph";
 
 export type SavedImage = { path: string; name: string; source: "upload" | "generation"; favorite?: true; replay?: ReplaySettings };
@@ -11,8 +11,7 @@ const storageKey = "ideogram-playground.image-library.v1";
 const empty: ImageLibrary = { images: [], collections: [], characters: [] };
 const listeners = new Set<() => void>();
 
-const imagePath = new RegExp(`^/api/composer/assets/[a-f\\d]{64}\\.(?:${workspaceImageExtension})$`);
-export const isWorkspaceImage = (path: unknown): path is string => typeof path === "string" && imagePath.test(path);
+export { isWorkspaceImage } from "./media-formats";
 
 function readLibrary(): ImageLibrary {
   try {

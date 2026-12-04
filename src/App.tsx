@@ -52,88 +52,12 @@ const edgeOptions = {
   style: { strokeWidth: 3, strokeDasharray: "6 6", stroke: "rgba(255, 255, 255, 0.5)" },
 };
 
-const initialNodes: Node[] = [
-  {
-    id: "subject-source",
-    type: "inputNode",
-    position: { x: 60, y: 120 },
-    data: {
-      label: "Campaign subject",
-      value: "A sculptural citrus soda bottle on a sunlit stone plinth",
-      description: "One reusable content input for every variant.",
-      accent: "#ff6b6b",
-    },
-  },
-  {
-    id: "style-source",
-    type: "inputNode",
-    position: { x: 60, y: 405 },
-    data: {
-      label: "Brand style",
-      value: "premium editorial product photography, warm Mediterranean palette",
-      description: "Swap style without rewriting the subject prompt.",
-      accent: "#a98bff",
-    },
-  },
-  {
-    id: "ideogram-prompt",
-    type: "ideogramPromptNode",
-    position: { x: 510, y: 110 },
-    data: {
-      label: "Ideogram Prompt",
-      prompt: "",
-      style: "",
-      typography: "",
-      negativePrompt: "watermark, blurry label, distorted bottle",
-      aspectRatio: "4x3",
-      renderingSpeed: "DEFAULT",
-      magicPrompt: "AUTO",
-    },
-  },
-  {
-    id: "generation-request",
-    type: "outputNode",
-    position: { x: 1030, y: 205 },
-    data: { label: "Result" },
-  },
-];
-
-const initialEdges: Edge[] = [
-  {
-    id: "subject-to-prompt",
-    source: "subject-source",
-    sourceHandle: "output",
-    target: "ideogram-prompt",
-    targetHandle: "prompt",
-  },
-  {
-    id: "style-to-prompt",
-    source: "style-source",
-    sourceHandle: "output",
-    target: "ideogram-prompt",
-    targetHandle: "style",
-  },
-  {
-    id: "prompt-to-request",
-    source: "ideogram-prompt",
-    sourceHandle: "request",
-    target: "generation-request",
-    targetHandle: "input",
-  },
-].map((edge) => ({
-  ...edge,
-  style: { ...edgeOptions.style, stroke: edge.target === "generation-request" ? "#ffff55" : "#ff5555" },
-}));
-
-
-
 type Menu = { x: number; y: number; node?: Node; edge?: Edge };
 type Subgraph = Pick<FlowFile, "nodes" | "edges">;
 type Position = Node["position"];
 const clipboardPrefix = "ideogram-playground:nodes:v1\n";
-const starter = { title: "Campaign prompt system", nodes: initialNodes, edges: initialEdges };
 
-function Composer() {
+function Composer({ starter }: { starter: FlowFile }) {
   const graph = useGraph();
   const api = useReactFlow();
   const [maskEditorToOpen, setMaskEditorToOpen] = useState<string>();
@@ -195,7 +119,7 @@ function Composer() {
   const runAmount = runPrice.amount
     ? `${runPrice.approximate ? "~" : ""}${runPrice.amount.replace("–", " to ")}${runPrice.partial ? "+" : ""}`
     : undefined;
-  const title = graph.meta.title ?? "Campaign prompt system";
+  const title = graph.meta.title ?? starter.title;
 
   function load(flow: FlowFile) {
     graph.loadFromJson({
@@ -1028,6 +952,6 @@ function Composer() {
   );
 }
 
-export default function App() {
-  return <ReactFlowProvider><Composer /></ReactFlowProvider>;
+export default function App({ starter }: { starter: FlowFile }) {
+  return <ReactFlowProvider><Composer starter={starter} /></ReactFlowProvider>;
 }

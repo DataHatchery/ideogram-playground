@@ -2,6 +2,7 @@ import type { Connection, Edge, Node } from "@xyflow/react";
 import { buildIdeogramPromptOutputs, type IdeogramPromptConfig } from "../lib/ideogram-prompt";
 import { layerizeResultId, editableFields, imageFamilies, imageMaskBehavior, imageOperation, imagePorts, imageResult } from "./image-operations";
 import { parseEditRegion } from "./edit-window";
+import { isWorkspaceImage } from "./media-formats";
 
 export const primitives = ["text", "number", "image", "video", "audio", "slider", "checkbox"] as const;
 export type Primitive = (typeof primitives)[number];
@@ -432,8 +433,12 @@ export function hasImageResultPort(node: Node) {
 }
 
 export function frozenImageOutputs(node: Node, savedImages: SavedImages) {
-  if (isNodeEnabled(node) || !Object.hasOwn(savedImages, node.id) || !hasImageResultPort(node)) return;
-  const saved = savedImages[node.id];
+  if (isNodeEnabled(node) || !hasImageResultPort(node)) return;
+  const pinnedImage = node.data.pinnedImage;
+  const saved: Outputs | undefined = Object.hasOwn(savedImages, node.id) ? savedImages[node.id]
+    : node.type === "imageOperationNode" && isWorkspaceImage(pinnedImage)
+      ? { output: pinnedImage, images: [pinnedImage] } : undefined;
+  if (!saved) return;
   if (node.data.operation === "/v2/design/layerize/ideogram-3" && !saved.layerize_id) {
     const id = layerizeResultId(saved.metadata);
     if (id) return { ...saved, layerize_id: id };
