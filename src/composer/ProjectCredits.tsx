@@ -24,6 +24,9 @@ export function ProjectCredits() {
         <a href="https://datahatchery.com/blog/moe/posts/ideogram-ai-hackathon/" target="_blank" rel="noopener noreferrer">
           Read the blog post <ArrowUpRight aria-hidden="true" width={14} height={14} />
         </a>
+        <a href="https://github.com/DataHatchery/ideogram-playground" target="_blank" rel="noopener noreferrer">
+          View on GitHub <ArrowUpRight aria-hidden="true" width={14} height={14} />
+        </a>
       </nav>
     </ComposerDialog>}
   </>;
