@@ -24,6 +24,7 @@ import { catalog, colors, connectionType, createNode, enabledCircuit, frozenImag
 import { resolveNodeInputs } from "./composer/use-node-inputs";
 import { readIdeogramApiKey } from "./composer/api-key";
 import { ApiKeyDialog } from "./composer/ApiKeyDialog";
+import { ProjectCredits } from "./composer/ProjectCredits";
 import { AssetLibraryDialog } from "./composer/LibraryButton";
 import { ComposerDialog, ComposerPanel, HistoryPanel } from "./composer/RunPanels";
 import { totalPrice, useWorkflowPrices } from "./composer/PriceQuote";
@@ -802,6 +803,7 @@ function Composer() {
         <button type="button" title="Image library" aria-label="Image library" aria-haspopup="dialog" onClick={() => setShowImages(true)}>▧<span>Images</span></button>
         <button type="button" title="Keyboard shortcuts" aria-label="Keyboard shortcuts" onClick={() => setCommands(true)}>⌘<span>Shortcuts</span></button>
         <button type="button" title="Ideogram API key" aria-label="Ideogram API key" aria-haspopup="dialog" onClick={() => setApiKeyDialog(true)}><KeyIcon /><span>API key</span></button>
+        <ProjectCredits />
       </aside>
       <header className="tab-bar">
         {Object.entries(library.flows).filter(([id]) => !closedTabs.includes(id) || id === library.activeId).map(([id, flow]) => (

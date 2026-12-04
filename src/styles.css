@@ -401,6 +401,22 @@ button.image-upload-info:focus-visible {
 .composer-dialog header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-default); }
 .composer-dialog header button { width: auto; }
 .composer-dialog section { max-height: 75vh; overflow: auto; }
+.node-picker.project-credits { width: min(350px, calc(100vw - 32px)); }
+.project-credits nav { display: grid; gap: 8px; padding-top: 12px; }
+.project-credits a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-primary);
+  color: inherit;
+  font-size: 12px;
+  text-decoration: none;
+}
+.project-credits a:hover, .project-credits a:focus-visible { background: #252525; }
 .shortcut-list div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
 .shortcut-list dd { margin: 0; color: #aaa; }
 .api-key-form { display: grid; gap: 8px; padding-top: 12px; }
@@ -434,6 +450,7 @@ button.image-upload-info:focus-visible {
     flex-direction: row;
     justify-content: space-around;
     gap: 4px;
+    overflow-x: auto;
     padding: 4px 8px max(4px, env(safe-area-inset-bottom));
     border-right: 0;
     border-top: 1px solid var(--border-default);
